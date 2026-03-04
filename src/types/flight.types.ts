@@ -103,3 +103,23 @@ export interface AviationStackResponse<T> {
 export type FlightCardProps = {
     flight: AviationStackFlight;
 };
+
+export type FlightDetailsModalProps = {
+    flight: AviationStackFlight;
+    isOpen: boolean;
+    onClose: () => void;
+};
+
+export interface FlightListProps {
+    flights: AviationStackFlight[];
+}
+
+export type FlightSearchFilterProps = {
+    onSearchChange: (v: string) => void;
+    onStatusChange: (v: string) => void;
+    onDateChange: (v: string) => void;
+    onDepAirportChange: (v: string) => void;
+    onArrAirportChange: (v: string) => void;
+    departureAirports: string[];
+    arrivalAirports: string[];
+};

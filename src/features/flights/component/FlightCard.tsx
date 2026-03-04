@@ -1,4 +1,4 @@
-import { useFavorites } from '@/features/favourite';
+import { useFavorites } from '@/features';
 import { AirlineLogo, formatFlightDate } from '@/shared';
 import type { FlightCardProps } from '@/types';
 import { useState } from 'react';

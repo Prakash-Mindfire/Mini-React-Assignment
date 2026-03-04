@@ -1,17 +1,10 @@
-import { AirlineLogo } from '@/shared';
+import type { FlightDetailsModalProps } from '@/types';
+import { formatFlightDate, AirlineLogo } from '@/shared';
 import { FaRegCalendarAlt } from 'react-icons/fa';
-import { formatFlightDate } from '@/shared/utils/date';
 import { CommentBox, CommentsList } from '@/features';
 import '@/assets/css/modal.css';
-import type { AviationStackFlight } from '@/types';
 
-type Props = {
-    flight: AviationStackFlight;
-    isOpen: boolean;
-    onClose: () => void;
-};
-
-export default function FlightDetailsModal({ flight, isOpen, onClose }: Props) {
+export default function FlightDetailsModal({ flight, isOpen, onClose }: FlightDetailsModalProps) {
     if (!isOpen) return null;
 
     return (

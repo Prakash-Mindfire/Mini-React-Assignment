@@ -1,11 +1,7 @@
-import type { AviationStackFlight } from '@/types';
+import type { FlightListProps } from '@/types';
 import FlightCard from './FlightCard';
 
-interface Props {
-    flights: AviationStackFlight[];
-}
-
-const FlightList = ({ flights }: Props) => {
+const FlightList = ({ flights }: FlightListProps) => {
     if (!flights.length) {
         return <p>No flights available</p>;
     }

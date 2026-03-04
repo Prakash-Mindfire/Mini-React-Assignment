@@ -1,12 +1,8 @@
+import type { CommentsListProps } from '@/types';
 import { useComments } from '../context/CommentsContext';
 import { CommentItem } from './CommentItem';
 
-type Props = {
-    flightIata: string;
-    flightDate: string;
-};
-
-export const CommentsList = ({ flightIata, flightDate }: Props) => {
+export const CommentsList = ({ flightIata, flightDate }: CommentsListProps) => {
     const { getComments } = useComments();
 
     let comments;

@@ -41,3 +41,8 @@ export type CommentItemProp = {
     flightIata: string;
     flightDate: string;
 };
+
+export type CommentsListProps = {
+    flightIata: string;
+    flightDate: string;
+};

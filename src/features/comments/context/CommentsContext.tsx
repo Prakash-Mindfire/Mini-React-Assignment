@@ -1,5 +1,5 @@
 import { useToast } from '@/shared';
-import type { CommentsContextType, FlightComment } from '@/types';
+import type { CommentsContextType, CommentsStore, FlightComment } from '@/types';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { FaRegCommentDots, FiEdit, FiTrash2 } from '@/deps';
 
@@ -40,7 +40,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
             history: [],
         };
 
-        setStore((prev) => ({
+        setStore((prev: CommentsStore) => ({
             ...prev,
             [key]: [...(prev[key] || []), newComment],
         }));
@@ -55,7 +55,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
     const updateComment = (iata: string, date: string, id: string, newText: string) => {
         const key = keyOf(iata, date);
 
-        setStore((prev) => ({
+        setStore((prev: CommentsStore) => ({
             ...prev,
             [key]: prev[key].map((c) =>
                 c.id === id
@@ -80,7 +80,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
     const deleteComment = (iata: string, date: string, id: string) => {
         const key = keyOf(iata, date);
 
-        setStore((prev) => ({
+        setStore((prev: CommentsStore) => ({
             ...prev,
             [key]: prev[key].filter((c) => c.id !== id),
         }));
