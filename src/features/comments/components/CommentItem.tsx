@@ -1,24 +1,10 @@
-import {
-    ReactMarkdown,
-} from "../../deps";
+import type { CommentItemProp } from '@/types';
+import { useCommentItem } from '../hooks';
 
-import { useCommentItem } from "../hooks/useCommentItem";
-import type { CommentItemProp } from "../types";
+export const CommentItem = (props: CommentItemProp) => {
+    const { comment } = props;
 
-const CommentItem = (props: CommentItemProp) => {
-    const {
-        comment,
-    } = props;
-
-    const {
-        editing,
-        setEditing,
-        text,
-        setText,
-        handleSave,
-        handleDelete,
-        handleKeyDown,
-    } = useCommentItem(props);
+    const { editing, setEditing, text, setText, handleSave, handleDelete, handleKeyDown } = useCommentItem(props);
 
     return (
         <div className="comment-card">
@@ -27,10 +13,8 @@ const CommentItem = (props: CommentItemProp) => {
                     Created: {new Date(comment.createdAt).toLocaleString()}
                     {comment.updatedAt && (
                         <>
-                            {" • "}
-                            Edited: {new Date(
-                                comment.updatedAt
-                            ).toLocaleString()}
+                            {' • '}
+                            Edited: {new Date(comment.updatedAt).toLocaleString()}
                         </>
                     )}
                 </small>
@@ -42,20 +26,14 @@ const CommentItem = (props: CommentItemProp) => {
                         <textarea
                             rows={3}
                             value={text}
-                            onChange={(e) =>
-                                setText(e.target.value)
-                            }
+                            onChange={(e) => setText(e.target.value)}
                             onKeyDown={handleKeyDown}
                             autoFocus
                             className="comment-textarea"
                         />
 
                         <div className="edit-actions">
-                            <button
-                                className="btn-primary"
-                                onClick={handleSave}
-                                disabled={!text.trim()}
-                            >
+                            <button className="btn-primary" onClick={handleSave} disabled={!text.trim()}>
                                 Save
                             </button>
 
@@ -71,29 +49,17 @@ const CommentItem = (props: CommentItemProp) => {
                         </div>
                     </div>
                 ) : (
-                    <div className="markdown-content">
-                        <ReactMarkdown>
-                            {comment.text}
-                        </ReactMarkdown>
-                    </div>
+                    <div className="markdown-content">{comment.text}</div>
                 )}
             </div>
 
             {!editing && (
                 <div className="comment-actions">
-                    <button
-                        className="btn-info"
-                        onClick={() => setEditing(true)}
-                        aria-label="Edit comment"
-                    >
+                    <button className="btn-info" onClick={() => setEditing(true)} aria-label="Edit comment">
                         Edit
                     </button>
 
-                    <button
-                        className="btn-danger"
-                        onClick={handleDelete}
-                        aria-label="Delete comment"
-                    >
+                    <button className="btn-danger" onClick={handleDelete} aria-label="Delete comment">
                         Delete
                     </button>
                 </div>
@@ -105,15 +71,9 @@ const CommentItem = (props: CommentItemProp) => {
 
                     {comment.history.map((h, i) => (
                         <div key={i} className="history-item">
-                            <small>
-                                {new Date(
-                                    h.updatedAt
-                                ).toLocaleString()}
-                            </small>
+                            <small>{new Date(h.updatedAt).toLocaleString()}</small>
 
-                            <ReactMarkdown>
-                                {h.text}
-                            </ReactMarkdown>
+                            <div>{h.text}</div>
                         </div>
                     ))}
                 </details>
@@ -121,5 +81,3 @@ const CommentItem = (props: CommentItemProp) => {
         </div>
     );
 };
-
-export default CommentItem;

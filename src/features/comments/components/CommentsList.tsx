@@ -1,37 +1,32 @@
-import { useComments } from "../context/CommentsContext";
-import CommentItem from "./CommentItem";
+import { useComments } from '../context/CommentsContext';
+import { CommentItem } from './CommentItem';
 
 type Props = {
-  flightIata: string;
-  flightDate: string;
+    flightIata: string;
+    flightDate: string;
 };
 
-const CommentsList = ({ flightIata, flightDate }: Props) => {
-  const { getComments } = useComments();
+export const CommentsList = ({ flightIata, flightDate }: Props) => {
+    const { getComments } = useComments();
 
-  try {
-    const comments = getComments(flightIata, flightDate);
+    let comments;
+    let hasError = false;
 
-    if (comments.length === 0) {
-      return <p>No comments yet.</p>;
+    try {
+        comments = getComments(flightIata, flightDate);
+    } catch (error) {
+        console.error('Error loading comments:', error);
+        hasError = true;
     }
 
-    return (
-      <div style={{ marginTop: 16 }}>
-        {comments.map((comment) => (
-          <CommentItem
-            key={comment.id}
-            comment={comment}
-            flightIata={flightIata}
-            flightDate={flightDate}
-          />
-        ))}
-      </div>
-    );
-  } catch (error) {
-    console.error("Error loading comments:", error);
-    return <p>Error loading comments. Please try again.</p>;
-  }
-};
+    if (hasError) return <p>Error loading comments. Please try again.</p>;
+    if (!comments || comments.length === 0) return <p>No comments yet.</p>;
 
-export default CommentsList;
+    return (
+        <div style={{ marginTop: 16 }}>
+            {comments.map((comment) => (
+                <CommentItem key={comment.id} comment={comment} flightIata={flightIata} flightDate={flightDate} />
+            ))}
+        </div>
+    );
+};

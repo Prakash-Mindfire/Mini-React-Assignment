@@ -1,5 +1,5 @@
-import { useMemo } from "@/shared/deps";
-import type { AviationStackFlight } from "../types";
+import { useMemo } from '@/deps';
+import type { AviationStackFlight } from '@/types';
 
 export function useFilteredFlights({
     flights,
@@ -35,9 +35,9 @@ export function useFilteredFlights({
                     f.departure.iata,
                     f.arrival.iata,
                 ]
-                    .join(" ")
+                    .join(' ')
                     .toLowerCase()
-                    .includes(q)
+                    .includes(q),
             );
         }
 
@@ -46,9 +46,7 @@ export function useFilteredFlights({
         }
 
         if (statusFilters.length) {
-            data = data.filter((f) =>
-                statusFilters.includes(f.flight_status)
-            );
+            data = data.filter((f) => statusFilters.includes(f.flight_status));
         }
 
         if (airline) {
@@ -56,33 +54,17 @@ export function useFilteredFlights({
         }
 
         if (flightDate) {
-            data = data.filter(
-                (f) =>
-                    f.departure.scheduled?.slice(0, 10) === flightDate
-            );
+            data = data.filter((f) => f.departure.scheduled?.slice(0, 10) === flightDate);
         }
 
         if (depAirport) {
-            data = data.filter(
-                (f) => f.departure.iata === depAirport
-            );
+            data = data.filter((f) => f.departure.iata === depAirport);
         }
 
         if (arrAirport) {
-            data = data.filter(
-                (f) => f.arrival.iata === arrAirport
-            );
+            data = data.filter((f) => f.arrival.iata === arrAirport);
         }
 
         return data;
-    }, [
-        flights,
-        searchTerm,
-        status,
-        statusFilters,
-        airline,
-        flightDate,
-        depAirport,
-        arrAirport,
-    ]);
+    }, [flights, searchTerm, status, statusFilters, airline, flightDate, depAirport, arrAirport]);
 }
