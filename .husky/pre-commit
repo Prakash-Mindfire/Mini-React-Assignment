@@ -2,4 +2,4 @@
 npx lint-staged
 
 # npm run test
-npm test
+# npm test

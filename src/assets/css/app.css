@@ -35,6 +35,41 @@ body {
     padding: var(--main-padding);
 }
 
+h1.page-title {
+    position: relative;
+    background-image: url('/src/assets/images/hi-res-fly-plane-blue-white.gif');
+    background-size: cover;
+    background-position: center;
+    color: var(--color-brand-primary);
+    font: 65px;
+
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 250px;
+    vertical-align: middle;
+
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    padding: 16px 24px;
+}
+
+h1.page-title::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 0;
+}
+
+h1.page-title > *,
+h1.page-title {
+    position: relative;
+    z-index: 1;
+}
+
 /* ── Logo ──────────────────────────────────── */
 
 .logo {
@@ -172,6 +207,14 @@ select.translation {
     padding: var(--main-padding);
 }
 
+.favorite-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16;
+    color: crimson;
+}
+
 /* ── Inputs & selects ──────────────────────── */
 
 input,
@@ -183,6 +226,7 @@ select {
 /* ── Flight list ───────────────────────────── */
 
 .flight-list {
+    margin-top: 16px;
     min-height: 700px;
     max-height: 1000px;
     overflow-y: scroll;
@@ -195,6 +239,7 @@ select {
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
     margin-bottom: 10px;
+    cursor: pointer;
 }
 
 .flight-card-header {
@@ -203,6 +248,25 @@ select {
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
+    width: 100%;
+}
+
+.flight-card-header > *:nth-child(1) {
+    width: 25%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.flight-card-header > *:nth-child(2) {
+    width: 50%;
+    text-align: center;
+}
+
+.flight-card-header > *:nth-child(3) {
+    width: 25%;
+    display: flex;
+    justify-content: flex-end;
 }
 
 .flight-date {
@@ -217,8 +281,37 @@ select {
     height: 30px;
     object-fit: contain;
     background: var(--color-airline-logo-bg);
-    padding: 5px;
+    padding: 10px;
     border-radius: var(--radius-sm);
+}
+
+.flight-card-status {
+    color: var(--color-text-code);
+    background: var(--color-text-secondary);
+    padding: 10px 10px;
+    border-radius: 12px;
+    font-size: large;
+    justify-content: center !important;
+}
+
+.flight-card-status[data-status='active'] {
+    background: var(--color-status-active);
+}
+
+.flight-card-status[data-status='scheduled'] {
+    background: var(--color-status-scheduled);
+}
+
+.flight-card-status[data-status='delayed'] {
+    background: var(--color-status-delayed);
+}
+
+.flight-card-status[data-status='landed'] {
+    background: var(--color-status-landed);
+}
+
+.flight-card-status[data-status='cancelled'] {
+    background: var(--color-status-cancelled);
 }
 
 .flight-link {
@@ -238,6 +331,23 @@ a.flight-link:hover {
     border-radius: var(--radius-xl);
     margin: 10px;
     margin-top: 10px;
+}
+
+.flight-info {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 10%;
+    padding-right: 10%;
+}
+
+.flight-departure {
+    font-size: 13;
+    margin-top: 4;
+}
+
+.departure-delay {
+    color: 'orange';
+    font-size: 12;
 }
 
 /* ── Search & filter ───────────────────────── */
@@ -318,6 +428,10 @@ select.search-to-input {
     align-items: center;
 }
 
+.pagination-icon {
+    vertical-align: middle;
+}
+
 /* ── Comments ──────────────────────────────── */
 
 .comment-input-wrapper {
@@ -329,6 +443,9 @@ select.search-to-input {
 }
 
 .comment-textarea {
+    width: 100%;
+    border-radius: 6px;
+    resize: vertical;
     padding: var(--spacing-sm);
     min-width: 75%;
 }

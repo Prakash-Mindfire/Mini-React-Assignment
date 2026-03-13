@@ -9,7 +9,7 @@ const Favorites = () => {
 
     return (
         <div className="favorite-container">
-            <h1>
+            <h1 className="page-title">
                 <MdFavorite /> {t('favorite.title')}
             </h1>
 

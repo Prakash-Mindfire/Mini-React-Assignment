@@ -23,12 +23,6 @@ export function CommentBox({ flightIata, flightDate }: CommentBoxProps) {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder={t('comment.comment_placeholder')}
-                style={{
-                    width: '100%',
-                    padding: 8,
-                    borderRadius: 6,
-                    resize: 'vertical',
-                }}
             />
 
             <small className="textbox_info">{t('comments.textbox_info')}</small>

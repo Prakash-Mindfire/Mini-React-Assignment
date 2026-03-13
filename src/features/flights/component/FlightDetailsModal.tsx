@@ -5,7 +5,7 @@ import { CommentBox, CommentsList } from '@/features';
 import '@/assets/css/modal.css';
 import { useTranslation } from 'react-i18next';
 
-export default function FlightDetailsModal({ flight, isOpen, onClose }: FlightDetailsModalProps) {
+export default function FlightDetailsModal({ flight, isOpen, onClose }: Readonly<FlightDetailsModalProps>) {
     const { t } = useTranslation();
 
     if (!isOpen) return null;
@@ -35,15 +35,7 @@ export default function FlightDetailsModal({ flight, isOpen, onClose }: FlightDe
                         <strong>{t('flight.status')}:</strong> {flight.flight_status}
                     </p>
 
-                    <div
-                        className="p-sm"
-                        style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            paddingLeft: '10%',
-                            paddingRight: '10%',
-                        }}
-                    >
+                    <div className="flight-info">
                         <div>
                             <h3>{t('flight.departure')}</h3>
                             <p>

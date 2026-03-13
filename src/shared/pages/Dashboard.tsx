@@ -61,11 +61,13 @@ export const Dashboard = () => {
     );
 
     return (
-        <div style={{ padding: '16px' }}>
-            <h1>{t('dashboard.title')}</h1>
+        <div>
+            <h1 className="page-title">{t('dashboard.title')}</h1>
 
             <div className="chart-card">
-                <h3>{t('dashboard.status_title')}</h3>
+                <span className="dashboard-header">
+                    <h3>{t('dashboard.status_title')}</h3>
+                </span>
                 <AirlineBarChart flights={flights} selectedAirline={airline} onSelect={setAirline} />
             </div>
 

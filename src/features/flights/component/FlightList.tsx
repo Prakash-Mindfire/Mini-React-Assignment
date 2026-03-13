@@ -9,7 +9,7 @@ const FlightList = ({ flights }: FlightListProps) => {
     }
 
     return (
-        <div className="flight-list" style={{ marginTop: 16 }}>
+        <div className="flight-list">
             {flights.map((flight, index) => (
                 <div key={`${index}-${flight.flight.iata}-${flight.flight_date}`}>
                     <FlightCard key={`${flight.flight.iata}-${flight.flight_date}`} flight={flight} />

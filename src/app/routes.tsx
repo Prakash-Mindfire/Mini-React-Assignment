@@ -1,5 +1,5 @@
 import { Favorites, FlightDetails, Charts } from '@/features';
-import Dashboard from '@/shared/pages/Dashboard';
+import { Dashboard } from '@/shared/pages/Dashboard';
 import { Route, Routes } from 'react-router-dom';
 
 export default function AppRoutes() {

@@ -3656,7 +3656,7 @@
         },
         {
             "flight_date": "2026-02-09",
-            "flight_status": "scheduled",
+            "flight_status": "active",
             "departure": {
                 "airport": "Tianhe International",
                 "timezone": "Asia\/Shanghai",
@@ -4289,7 +4289,7 @@
         },
         {
             "flight_date": "2026-02-09",
-            "flight_status": "scheduled",
+            "flight_status": "landed",
             "departure": {
                 "airport": "Tianhe International",
                 "timezone": "Asia\/Shanghai",
@@ -4630,7 +4630,7 @@
         },
         {
             "flight_date": "2026-02-09",
-            "flight_status": "scheduled",
+            "flight_status": "landed",
             "departure": {
                 "airport": "Tianhe International",
                 "timezone": "Asia\/Shanghai",
@@ -5047,7 +5047,7 @@
         },
         {
             "flight_date": "2026-02-09",
-            "flight_status": "scheduled",
+            "flight_status": "delayed",
             "departure": {
                 "airport": "Tianhe International",
                 "timezone": "Asia\/Shanghai",
@@ -5374,7 +5374,7 @@
         },
         {
             "flight_date": "2026-02-09",
-            "flight_status": "scheduled",
+            "flight_status": "cancelled",
             "departure": {
                 "airport": "Jinjiang",
                 "timezone": "Asia\/Shanghai",

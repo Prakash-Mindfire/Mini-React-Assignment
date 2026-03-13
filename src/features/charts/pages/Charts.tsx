@@ -14,7 +14,7 @@ import { useState } from 'react';
 const Charts = () => {
     const { t } = useTranslation();
 
-    const [, setSearchTerm] = useState('');
+    const [, setSearchTerm] = useState(' ');
     const [statusFilters, setStatusFilters] = useState<string[]>(statuses);
 
     const [status, setStatus] = useState('');
@@ -46,12 +46,12 @@ const Charts = () => {
     };
 
     return (
-        <div style={{ padding: '16px' }}>
-            <h1>{t('dashboard.title')}</h1>
+        <div>
+            <h1 className="page-title">{t('chart.title')}</h1>
             <div>
                 <div className="chart-card">
-                    <h3>{t('dashboard.status_title')}</h3>
-                    <AirlineBarChart flights={flights} selectedAirline={airline} onSelect={setAirline} />
+                    <h2>{t('dashboard.flight_charts')}</h2>
+                    {/* <h3>{t('chart.status_title')}</h3> */}
                 </div>
             </div>
             <FlightSearchFilter
@@ -71,7 +71,9 @@ const Charts = () => {
             {error && <p className="error-message">{error}</p>}
 
             <div className="Charts">
-                <h2>{t('dashboard.flight_charts')}</h2>
+                <div>
+                    <AirlineBarChart flights={flights} selectedAirline={airline} onSelect={setAirline} />
+                </div>
                 <div>
                     {status && (
                         <span>
@@ -80,7 +82,7 @@ const Charts = () => {
                         </span>
                     )}
                     {airline && (
-                        <span style={{ marginLeft: 12 }}>
+                        <span>
                             <FaPlaneDeparture /> {t('airline.title')}: {airline}
                         </span>
                     )}

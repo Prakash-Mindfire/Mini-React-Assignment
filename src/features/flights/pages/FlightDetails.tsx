@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-import type { AviationStackFlight } from '../../../types/flight.types';
+import type { AviationStackFlight } from '@/types';
 import { AirlineLogo, FlightTimeline, InfoCard, MapPlaceholder, StatusBadge, StatusTimeline } from '@/shared';
 import { CommentBox, CommentsList } from '@/features/comments';
 import { useTranslation } from 'react-i18next';

@@ -8,13 +8,13 @@ const Pagination = ({ page, totalPages, onChange }: PaginationProps) => {
     return (
         <div className="pagination">
             <button disabled={page === 1} onClick={() => onChange(page - 1)}>
-                <FiArrowLeft style={{ verticalAlign: 'middle' }} /> {t('pagination.prev')}
+                <FiArrowLeft className="pagination-icon" /> {t('pagination.prev')}
             </button>
 
             <span className="paginate-count">{t('pagination.page_of', { page, totalPages })}</span>
 
             <button disabled={page === totalPages} onClick={() => onChange(page + 1)}>
-                {t('pagination.next')} <FiArrowRight style={{ verticalAlign: 'middle' }} />
+                {t('pagination.next')} <FiArrowRight className="pagination-icon" />
             </button>
         </div>
     );

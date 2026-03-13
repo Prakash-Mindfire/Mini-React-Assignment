@@ -2,7 +2,6 @@ import { useFavorites } from '@/features';
 import { AirlineLogo, formatFlightDate } from '@/shared';
 import type { FlightCardProps } from '@/types';
 import { useState } from 'react';
-import { statusColor } from '../utils';
 import { FaRegCalendarAlt, Link, MdFavorite, MdFavoriteBorder, useTranslation } from '@/deps';
 import FlightDetailsModal from './FlightDetailsModal';
 
@@ -18,7 +17,6 @@ const FlightCard = ({ flight }: FlightCardProps) => {
                 key={`${flight.flight.iata}-${flight.flight_date}`}
                 className="flight-card"
                 onClick={() => setOpen(true)}
-                style={{ cursor: 'pointer' }}
             >
                 <div className="flight-card-header">
                     <AirlineLogo iata={flight.airline.iata} name={flight.airline.name} />
@@ -26,29 +24,15 @@ const FlightCard = ({ flight }: FlightCardProps) => {
                         {flight.airline.name} ({flight.flight.iata})
                     </strong>
 
-                    <span
-                        style={{
-                            color: 'white',
-                            background: statusColor(flight.flight_status),
-                            padding: '2px 8px',
-                            borderRadius: 12,
-                            fontSize: 12,
-                        }}
-                    >
+                    <span className="flight-card-status" data-status={flight.flight_status}>
                         {flight.flight_status}
                     </span>
                     <span>
                         <button
+                            className="favorite-button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 toggleFavorite(flight);
-                            }}
-                            style={{
-                                background: 'none',
-                                border: 'none',
-                                cursor: 'pointer',
-                                fontSize: 16,
-                                color: fav ? 'crimson' : '#555',
                             }}
                             aria-label="Toggle favorite"
                         >
@@ -57,7 +41,7 @@ const FlightCard = ({ flight }: FlightCardProps) => {
                     </span>
                 </div>
 
-                <div style={{ marginTop: 6 }}>
+                <div>
                     {flight.departure.iata} → {flight.arrival.iata}
                 </div>
 
@@ -67,14 +51,16 @@ const FlightCard = ({ flight }: FlightCardProps) => {
                     </span>
                 </div>
 
-                <div style={{ fontSize: 13, marginTop: 4 }}>
+                <div className="flight-departure">
                     {t('flight.departure')}: {new Date(flight.departure.scheduled).toLocaleTimeString()}
                 </div>
 
-                <div style={{ fontSize: 13 }}>Arrival: {new Date(flight.arrival.scheduled).toLocaleTimeString()}</div>
+                <div className="flight-date">
+                    {t('arrival')}: {new Date(flight.arrival.scheduled).toLocaleTimeString()}
+                </div>
 
                 {flight.departure.delay && (
-                    <div style={{ color: 'orange', fontSize: 12 }}>
+                    <div className="departure-delay">
                         {t('flight.delay')}: {flight.departure.delay} mins
                     </div>
                 )}

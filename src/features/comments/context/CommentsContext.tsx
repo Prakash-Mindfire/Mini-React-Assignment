@@ -52,7 +52,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
         }));
 
         showToast(
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="show-toast">
                 <FaRegCommentDots /> {t('comment.comment_added')}
             </span>,
         );
@@ -76,7 +76,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
         }));
 
         showToast(
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="show-toast">
                 <FiEdit />
                 {t('comment.comment_updated')}
             </span>,
@@ -92,7 +92,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
         }));
 
         showToast(
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="show-toast">
                 <FiTrash2 /> {t('comment.comment_deleted')}
             </span>,
             'error',

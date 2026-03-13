@@ -62,6 +62,10 @@
         "error": "Error",
         "success": "Success"
     },
+    "chart": {
+        "title": "Charts",
+        "status_title": "Airline Status"
+    },
     "flight": {
         "title": "Flight",
         "back": "Back",

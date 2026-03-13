@@ -34,7 +34,7 @@ jest.mock('@/shared', () => ({
     StatusBadge: ({ status }: any) => <span data-testid="status-badge">{status}</span>,
     StatusTimeline: ({ status }: any) => <span data-testid="status-timeline">{status}</span>,
     InfoCard: ({ title, rows, children }: any) => (
-        <div data-testid={`info-card-${title.toLowerCase().replace(/\s/g, '-')}`}>
+        <div data-testid={`info-card-${title.toLowerCase().replaceAll(/\s/g, '-')}`}>
             <strong>{title}</strong>
             {rows?.map((r: any, i: number) => (
                 <span key={i}>
@@ -97,12 +97,12 @@ const renderWithState = (state?: any) =>
 
 describe('FlightDetails', () => {
     it('renders no-flight fallback when state is missing', () => {
-        renderWithState(undefined);
+        renderWithState();
         expect(screen.getByText('Flight data not available. Please return to dashboard.')).toBeInTheDocument();
     });
 
     it('renders Back link in fallback state', () => {
-        renderWithState(undefined);
+        renderWithState();
         expect(screen.getByText(/Back/)).toBeInTheDocument();
     });
 

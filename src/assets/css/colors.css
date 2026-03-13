@@ -42,6 +42,7 @@
     --color-border-dark: #1f2933;
 
     /* ── Status ───────────────────────────────── */
+    --color-status-inactive: #879292;
     --color-status-scheduled: #3498db;
     --color-status-active: #16a34a;
     --color-status-delayed: #f59e0b;

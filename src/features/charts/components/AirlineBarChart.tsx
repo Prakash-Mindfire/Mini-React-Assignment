@@ -5,9 +5,10 @@ import { FILLS } from '@/constants';
 
 export default function AirlineBarChart({ flights, selectedAirline, onSelect }: AirlineBarChartProps) {
     const data = useAirlineChartData(flights);
+    const BarChartHeight = 250;
 
     return (
-        <ResponsiveContainer width="100%" height={250}>
+        <ResponsiveContainer width="100%" height={BarChartHeight}>
             <BarChart data={data}>
                 <XAxis dataKey="name" />
                 <YAxis />

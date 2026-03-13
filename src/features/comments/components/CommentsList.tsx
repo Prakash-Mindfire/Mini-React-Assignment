@@ -21,7 +21,7 @@ export const CommentsList = ({ flightIata, flightDate }: CommentsListProps) => {
     if (!comments || comments.length === 0) return <p>{t('comment.no_comments')}</p>;
 
     return (
-        <div style={{ marginTop: 16 }}>
+        <div>
             {comments.map((comment) => (
                 <CommentItem key={comment.id} comment={comment} flightIata={flightIata} flightDate={flightDate} />
             ))}

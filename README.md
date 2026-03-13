@@ -355,6 +355,20 @@ The `@/` alias maps to `src/`:
 import { useFlights } from '@/features';
 import { formatFlightDate } from '@/shared';
 import type { AviationStackFlight } from '@/types';
+                            style={{
+                                background: 'none',
+                                border: 'none',
+                                cursor: 'pointer',
+                                fontSize: 16,
+                                color: fav ? 'crimson' : '#555',
+                            }}
+                            aria-label="Toggle favorite"
+                        >
+                            {fav ? <MdFavorite /> : <MdFavoriteBorder />}
+                        </button>
+                    </span>
+                </div>
+
 ```
 
 Configured in `tsconfig.app.json` and `vite.config.ts`.

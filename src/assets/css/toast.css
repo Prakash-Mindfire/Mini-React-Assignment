@@ -43,3 +43,9 @@ body.dark .toast {
         opacity: 1;
     }
 }
+
+.show-toast {
+    display: 'flex';
+    align-items: 'center';
+    gap: 8;
+}
