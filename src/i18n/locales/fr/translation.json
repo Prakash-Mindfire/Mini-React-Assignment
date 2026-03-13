@@ -1,8 +1,103 @@
 {
+    "airport": "Aéroport",
+    "terminal": "Terminal",
+    "gate": "Porte",
     "flight_status": "Statut du vol",
     "departure": "Départ",
     "arrival": "Arrivée",
+    "x": "X",
     "comments": {
-        "title": "Comments for {{flight}}"
-    }
+        "title": "Commentaires pour {{flight}}",
+        "add_comment": "Ajouter un commentaire",
+        "comment_placeholder": "Écrivez votre commentaire en Markdown...",
+        "textbox_info": "Prend en charge Markdown : **gras**, _italique_, `code`, listes",
+        "edited": "Modifié",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "edit_history": "Historique des modifications",
+        "error_loading": "Erreur lors du chargement des commentaires. Veuillez réessayer.",
+        "no_comment": "Aucun commentaire pour le moment.",
+        "comment_cannot_empty": "Le commentaire ne peut pas être vide",
+        "comment_added": "Commentaire ajouté",
+        "comment_updated": "Commentaire mis à jour",
+        "comment_deleted": "Commentaire supprimé",
+        "comment_provider_error": "useComments doit être utilisé à l'intérieur du provider",
+        "undo_delete": "Annuler la suppression"
+    },
+    "status": {
+        "title": "Statut",
+        "all_status": "Tous les statuts",
+        "scheduled": "Programmé",
+        "active": "Actif",
+        "landed": "Atterri",
+        "delayed": "Retardé",
+        "cancelled": "Annulé"
+    },
+    "pages": {
+        "dashboard": "Tableau de bord",
+        "favorites": "Favoris"
+    },
+    "theme": {
+        "dark": "Sombre",
+        "light": "Clair"
+    },
+    "dashboard": {
+        "title": "Tableau de bord des statuts de vols",
+        "status_title": "Statut des compagnies aériennes",
+        "loading_flight": "Chargement des vols...",
+        "flight_charts": "Graphiques des vols",
+        "flight_status": "Statut du vol",
+        "flight_timeline": "Chronologie du vol",
+        "flight_date": "Date du vol",
+        "flight_progress": "Progression du vol"
+    },
+    "favorite": {
+        "title": "Vols favoris",
+        "no_favorite_flights_yet": "Aucun vol favori pour le moment.",
+        "favorite_removed": "Retiré des favoris",
+        "favorite_added": "Ajouté aux favoris",
+        "error": "Erreur",
+        "success": "Succès"
+    },
+    "flight": {
+        "title": "Vol",
+        "back": "Retour",
+        "no_flights": "Données de vol non disponibles. Veuillez retourner au tableau de bord.",
+        "departure": "Départ",
+        "delay": "Retard",
+        "view_details": "Voir les détails",
+        "status": "Statut",
+        "scheduled": "Programmé",
+        "no_flights_available": "Aucun vol disponible",
+        "search_flights": "Rechercher des vols",
+        "search_placeholder": "Rechercher vol / compagnie aérienne / aéroport",
+        "destination": {
+            "from_all": "Depuis (Tous)",
+            "to_all": "Vers (Tous)"
+        },
+        "filter_date": "Filtrer par date de vol",
+        "flight_progress": "Progression du vol",
+        "flight_status": "Statut du vol",
+        "estimate": "Estimation",
+        "estimated": "Estimé",
+        "actual": "Réel",
+        "delay_min": "Retard (min)",
+        "failed_fetch": "Échec de récupération des vols"
+    },
+    "aircraft": {
+        "title": "Avion",
+        "registration": "Immatriculation",
+        "icao24": "ICAO24",
+        "iata_type": "Type IATA",
+        "icao_type": "Type ICAO"
+    },
+    "airline": {
+        "title": "Compagnie aérienne",
+        "name": "Nom",
+        "iata": "IATA",
+        "icao": "ICAO"
+    },
+    "unknown_error": "Une erreur inconnue s'est produite"
 }

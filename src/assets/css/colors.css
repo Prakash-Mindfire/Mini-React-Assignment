@@ -1,0 +1,103 @@
+/* ─────────────────────────────────────────────
+   colors.css
+   All color tokens — light and dark theme
+   Import after globals.css:  @import "./colors.css";
+───────────────────────────────────────────── */
+
+:root {
+    /* ── Brand ────────────────────────────────── */
+    --color-brand-primary: #0c206a;
+    --color-brand-secondary: #2563eb;
+    --color-brand-light: #b2b9d4;
+    --color-brand-hover: #8489eb;
+
+    /* ── Backgrounds ──────────────────────────── */
+    --color-bg-page: #f9fafb;
+    --color-bg-header: #0c206a;
+    --color-bg-card: #ffffff;
+    --color-bg-code: #f3f4f6;
+    --color-bg-pre: #111827;
+    --color-bg-map: linear-gradient(135deg, rgb(31, 41, 55), rgb(17, 24, 39));
+    --color-bg-dark-page: #121212;
+    --color-bg-dark-card: #1e1e1e;
+    --color-bg-dark-map: #2c2c2c;
+
+    /* ── Text ─────────────────────────────────── */
+    --color-text-primary: #111827;
+    --color-text-secondary: #374151;
+    --color-text-muted: #6b7280;
+    --color-text-placeholder: #888;
+    --color-text-light: #f9fafb;
+    --color-text-link: #2563eb;
+    --color-text-link-header: #a5eac8;
+    --color-text-map: rgb(156, 163, 175);
+    --color-text-code: #f9fafb;
+
+    /* ── Borders ──────────────────────────────── */
+    --color-border: #e5e7eb;
+    --color-border-input: #ccc;
+    --color-border-card: #ddd;
+    --color-border-history: #e5e7eb;
+    --color-border-flight-link: #0c206a;
+    --color-border-dark: #1f2933;
+
+    /* ── Status ───────────────────────────────── */
+    --color-status-inactive: #879292;
+    --color-status-scheduled: #3498db;
+    --color-status-active: #16a34a;
+    --color-status-delayed: #f59e0b;
+    --color-status-cancelled: #dc2626;
+    --color-status-landed: #2563eb;
+
+    /* ── Buttons ──────────────────────────────── */
+    --color-btn-primary-bg: #2563eb;
+    --color-btn-primary-text: #ffffff;
+    --color-btn-danger-text: #dc2626;
+    --color-btn-action-text: #2563eb;
+
+    /* ── Airline logo ─────────────────────────── */
+    --color-airline-logo-bg: #0c206a;
+
+    /* ── Chart / accent ───────────────────────── */
+    --color-chart-bar: #2563eb;
+    --color-chart-line: #16a34a;
+    --color-chart-pie-fallback: #888888;
+    --color-from-to-arrow: #64d743;
+
+    /* ── Misc ─────────────────────────────────── */
+    --color-error: #ff0000;
+    --color-divider: rgb(255, 255, 255);
+    --color-nav-active-bg: #2563eb;
+    --color-nav-active-text: #ffffff;
+    --color-nav-hover-bg: rgba(0, 0, 0, 0.05);
+}
+
+/* ── Dark theme overrides ───────────────────── */
+[data-theme='dark'] {
+    --color-bg-page: #111827;
+    --color-bg-header: #1f2937;
+    --color-bg-card: #111827;
+    --color-bg-code: #1f2937;
+
+    --color-text-primary: #f9fafb;
+    --color-text-secondary: #d1d5db;
+    --color-text-muted: #9ca3af;
+    --color-text-placeholder: #e8acac;
+    --color-text-link-header: #b2b9d4;
+
+    --color-border: #374151;
+    --color-border-input: #374151;
+    --color-border-card: #374151;
+
+    --color-airline-logo-bg: #b2b9d4;
+}
+
+/* ── System dark mode fallback ──────────────── */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --color-bg-card: #111827;
+        --color-bg-code: #1f2937;
+        --color-text-code: #f9fafb;
+        --color-border-dark: #1f2933;
+    }
+}

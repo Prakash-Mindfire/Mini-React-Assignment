@@ -1,9 +1,12 @@
-import {FaRegCopyright} from "../deps";
+import { FaRegCopyright, useTranslation } from '@/deps';
 
 export default function Footer() {
-  return (
-    <footer className="app-footer">
-      <span><FaRegCopyright/> {new Date().getFullYear()} Flight Tracker</span>
-    </footer>
-  );
+    const { t } = useTranslation();
+    return (
+        <footer className="app-footer">
+            <span>
+                <FaRegCopyright /> {new Date().getFullYear()} {t('footer_text')}
+            </span>
+        </footer>
+    );
 }

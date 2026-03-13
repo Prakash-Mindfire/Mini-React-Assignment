@@ -1,1 +1,3 @@
-export default "test-file-stub";
+// export default "test-file-stub";
+module.exports = 'test-file-stub';
+module.exports = 'test-file-stub';

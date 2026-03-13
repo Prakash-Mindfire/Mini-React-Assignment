@@ -1,113 +1,137 @@
 .route-header {
-  margin-bottom: 20px;
+    margin-bottom: 20px;
 }
 
 .route-header h2 {
-  margin: 0;
-  font-size: 24px;
+    margin: 0;
+    font-size: 24px;
 }
 
 .route-header p {
-  margin: 4px 0;
-  color: #666;
+    margin: 4px 0;
+    color: #666;
 }
 
 .info-card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
 .info-card h3 {
-  margin: 0 0 12px;
-  font-size: 16px;
-  color: #222;
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #222;
 }
 
 .info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
 }
 
 .info-row {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 .info-label {
-  font-size: 12px;
-  color: #777;
+    font-size: 12px;
+    color: #777;
 }
 
 .info-value {
-  font-size: 14px;
-  font-weight: 500;
-  color: #222;
+    font-size: 14px;
+    font-weight: 500;
+    color: #222;
 }
 
 /* Flight Timeline */
 .timeline {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0;
-  font-weight: 600;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    font-weight: 600;
+    justify-content: center;
 }
 
 .line {
-  display: flex;
-  align-items: center;
-  width: 120px;
+    display: flex;
+    align-items: center;
+    width: 120px;
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
-  background: #3498db;
-  border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    background: #3498db;
+    border-radius: 50%;
 }
 
 .track {
-  flex: 1;
-  height: 2px;
-  background: #ccc;
+    flex: 1;
+    height: 2px;
+    background: #ccc;
+}
+
+.status-badge {
+    color: #111827;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 22px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #d1d5db;
+}
+.status-badge[data-status='active'] {
+    background: #1a7a43;
+}
+.status-badge[data-status='scheduled'] {
+    background: #1a5fa8;
+}
+.status-badge[data-status='delayed'] {
+    background: #92580a;
+}
+.status-badge[data-status='landed'] {
+    background: #6b3a8a;
+}
+.status-badge[data-status='cancelled'] {
+    background: #a01e12;
 }
 
 /* Status Timeline */
 .status-timeline {
-  display: flex;
-  gap: 20px;
-  margin-top: 8px;
-  justify-content: center;
+    display: flex;
+    gap: 20px;
+    margin-top: 8px;
+    justify-content: center;
 }
 
 .status-step {
-  padding: 4px 10px;
-  border-radius: 25px;
-  background: #e5e7eb;
-  font-size: 22px;
-  text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 25px;
+    background: #e5e7eb;
+    font-size: 22px;
+    text-transform: uppercase;
 }
 
 .status-step.active {
-  background: #16a34a;
-  color: white;
+    background: #16a34a;
+    color: #441b1b;
 }
-
 
 /* Live map */
 .map-placeholder {
-  height: 180px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #ecf0f1, #dfe6e9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #555;
-  font-weight: 500;
-  margin-top: 20px;
+    height: 180px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ecf0f1, #dfe6e9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-weight: 500;
+    margin-top: 20px;
 }

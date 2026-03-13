@@ -1,26 +1,22 @@
-import type { AviationStackFlight } from "../types";
-import FlightCard from "./FlightCard";
+import type { FlightListProps } from '@/types';
+import FlightCard from './FlightCard';
+import { useTranslation } from '@/deps';
 
-interface Props {
-  flights: AviationStackFlight[];
-}
+const FlightList = ({ flights }: FlightListProps) => {
+    const { t } = useTranslation();
+    if (!flights.length) {
+        return <p>{t('flight.no_flights_available')}</p>;
+    }
 
-const FlightList = ({ flights }: Props) => {
-  if (!flights.length) {
-    return <p>No flights available</p>;
-  }
-
-  return (
-    <div className="flight-list" style={{ marginTop: 16 }}>
-      {flights.map((flight, index) => (
-        
-        <div key={`${index}-${flight.flight.iata}-${flight.flight_date}`} >
-          <FlightCard key={`${flight.flight.iata}-${flight.flight_date}`} flight={flight} />
+    return (
+        <div className="flight-list">
+            {flights.map((flight, index) => (
+                <div key={`${index}-${flight.flight.iata}-${flight.flight_date}`}>
+                    <FlightCard key={`${flight.flight.iata}-${flight.flight_date}`} flight={flight} />
+                </div>
+            ))}
         </div>
-        ))
-      }
-    </div>
-  );
+    );
 };
 
-      export default FlightList;
+export default FlightList;

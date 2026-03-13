@@ -1,48 +1,42 @@
+import { PAGE_SIZE, statuses } from '@/constants';
+import { useTranslation } from '@/deps';
 import {
-    useState,
-    BsCircleFill,
-    FaPlaneDeparture,
-} from "@/shared/deps";
-import { useFilteredFlights } from "@/features/flights/hooks/useFilteredFlights";
+    AirlineBarChart,
+    FlightList,
+    FlightSearchFilter,
+    useAirportLists,
+    useFilteredFlights,
+    useFlights,
+} from '@/features';
+import { useState, useCallback, useMemo } from 'react';
+import { Pagination } from '../components';
 
-import "@/assets/css/Chart.css";
-import { useFlights } from "@/features/flights/hooks/useFlights";
-import { useAirportLists } from "@/features/flights/hooks/useAirportLists";
-import { AirlineBarChart, FlightList, FlightSearchFilter, FlightsTimeline, StatusPieChart } from "@/features";
-import Pagination from "../components/Pagination";
-import { statusColor } from "@/features/flights/utils/flight";
-import { PAGE_SIZE, statuses } from "../constants";
-import { useTranslation } from "react-i18next";
-
-const Dashboard = () => {
-
+export const Dashboard = () => {
     const { t } = useTranslation();
 
-    const [searchTerm, setSearchTerm] = useState("");
-    const [statusFilters, setStatusFilters] =
-        useState<string[]>(statuses);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [statusFilters] = useState<string[]>(statuses);
 
-    const [status, setStatus] = useState("");
-    const [airline, setAirline] = useState("");
+    const [status, setStatus] = useState('');
+    const [airline, setAirline] = useState('');
 
-    const [flightDate, setFlightDate] = useState("");
-    const [depAirport, setDepAirport] = useState("");
-    const [arrAirport, setArrAirport] = useState("");
+    const [flightDate, setFlightDate] = useState('');
+    const [depAirport, setDepAirport] = useState('');
+    const [arrAirport, setArrAirport] = useState('');
 
     const [page, setPage] = useState(1);
 
-    //Fetching flights
-    const { flights, total, loading, error } =
-        useFlights({
-            page,
-            status,
-            flightDate,
-            depAirport,
-            arrAirport,
-            airline,
-        });
+    // Fetch flights
+    const { flights, total, loading, error } = useFlights({
+        page,
+        status,
+        flightDate,
+        depAirport,
+        arrAirport,
+        airline,
+    });
 
-    // Filtering Data
+    // Filter flights
     const filteredFlights = useFilteredFlights({
         flights,
         searchTerm,
@@ -54,27 +48,29 @@ const Dashboard = () => {
         arrAirport,
     });
 
-    const { departureAirports, arrivalAirports } =
-        useAirportLists(flights);
+    const { departureAirports, arrivalAirports } = useAirportLists(flights);
 
-    const totalPages = Math.ceil(total / PAGE_SIZE);
+    const totalPages = useMemo(() => Math.ceil(total / PAGE_SIZE), [total]);
 
-    const handleFilterChange = (setter: (v: any) => void) => {
-        return (value: any) => {
+    const handleFilterChange = useCallback(
+        (setter: (v: string) => void) => (value: string) => {
             setter(value);
             setPage(1);
-        };
-    };
+        },
+        [],
+    );
 
     return (
-        <div style={{ padding: "16px" }}>
-            <h1>{t("dashboard.title")}</h1>
-            <div>
-                <div className="chart-card">
-                    <h3>{t("dashboard.status_title")}</h3>
-                    <AirlineBarChart flights={flights} selectedAirline={airline} onSelect={setAirline} />
-                </div>
+        <div>
+            <h1 className="page-title">{t('dashboard.title')}</h1>
+
+            <div className="chart-card">
+                <span className="dashboard-header">
+                    <h3>{t('dashboard.status_title')}</h3>
+                </span>
+                <AirlineBarChart flights={flights} selectedAirline={airline} onSelect={setAirline} />
             </div>
+
             <FlightSearchFilter
                 onSearchChange={setSearchTerm}
                 onStatusChange={handleFilterChange(setStatus)}
@@ -85,48 +81,14 @@ const Dashboard = () => {
                 arrivalAirports={arrivalAirports}
             />
 
-            {loading && <p>{t("dashboard.loading_flight")}</p>}
+            {loading && <p>{t('dashboard.loading_flight')}</p>}
             {error && <p className="error-message">{error}</p>}
 
-            {!loading && !error && (
-                <>
-                    <FlightList flights={filteredFlights} />
-                </>
-            )}
-            <Pagination
-                page={page}
-                totalPages={totalPages}
-                onChange={setPage}
-            />
-            <hr className="broad-divider" >
-            </hr>
-            <div className="Charts">
-                <h2>{t("dashboard.flight_charts")}</h2>
-                <div >
-                    {status && <span><BsCircleFill className="status-active" style={{ color: statusColor(status) }} /> Status: {status}</span>}
-                    {airline && <span style={{ marginLeft: 12 }}><FaPlaneDeparture /> Airline: {airline}</span>}
-                </div>
+            {!loading && !error && <FlightList flights={filteredFlights} />}
 
-                <div className="chart-card">
-                    <h3>{t("dashboard.flight_status")}</h3>
-                    <StatusPieChart
-                        flights={flights}
-                        selectedStatuses={statusFilters}
-                        onToggleStatus={(s) =>
-                            setStatusFilters((prev) =>
-                                prev.includes(s)
-                                    ? prev.filter((x) => x !== s)
-                                    : [...prev, s]
-                            )
-                        } />
-                </div>
-                <div className="chart-card">
-                    <h3> {t("dashboard.flight_timeline")}</h3>
-                    <FlightsTimeline flights={flights} />
-                </div>
-            </div>
+            <Pagination page={page} totalPages={totalPages} onChange={setPage} />
+
+            <hr className="broad-divider" />
         </div>
     );
 };
-
-export default Dashboard;
