@@ -1,10 +1,11 @@
 import { useToast } from '@/shared';
-import { useEffect } from '@/deps';
+import { useEffect, useTranslation } from '@/deps';
 import type { CommentItemProp } from '@/types';
 import { useComments } from '../context/CommentsContext';
 import { useState } from 'react';
 
 export function useCommentItem({ comment, flightIata, flightDate }: CommentItemProp) {
+    const { t } = useTranslation();
     const { addComment, updateComment, deleteComment } = useComments();
     const { showToast } = useToast();
 
@@ -19,7 +20,7 @@ export function useCommentItem({ comment, flightIata, flightDate }: CommentItemP
         const trimmed = text.trim();
 
         if (!trimmed) {
-            showToast('Comment cannot be empty');
+            showToast(t('comment.comment_cannot_empty'));
             return;
         }
 
@@ -38,10 +39,10 @@ export function useCommentItem({ comment, flightIata, flightDate }: CommentItemP
 
         deleteComment(flightIata, flightDate, comment.id);
 
-        showToast('Comment deleted', 'error', {
+        showToast(t('comment.comment_deleted'), 'error', {
             id: `delete-${comment.id}`,
             action: {
-                label: 'Undo Delete',
+                label: t('comment.undo_delete'),
                 onClick: () => {
                     addComment(
                         flightIata,

@@ -3,10 +3,11 @@ import { AirlineLogo, formatFlightDate } from '@/shared';
 import type { FlightCardProps } from '@/types';
 import { useState } from 'react';
 import { statusColor } from '../utils';
-import { FaRegCalendarAlt, Link, MdFavorite, MdFavoriteBorder } from '@/deps';
+import { FaRegCalendarAlt, Link, MdFavorite, MdFavoriteBorder, useTranslation } from '@/deps';
 import FlightDetailsModal from './FlightDetailsModal';
 
 const FlightCard = ({ flight }: FlightCardProps) => {
+    const { t } = useTranslation();
     const { toggleFavorite, isFavorite } = useFavorites();
     const fav = isFavorite(flight.flight.iata);
     const [open, setOpen] = useState(false);
@@ -67,13 +68,15 @@ const FlightCard = ({ flight }: FlightCardProps) => {
                 </div>
 
                 <div style={{ fontSize: 13, marginTop: 4 }}>
-                    Departure: {new Date(flight.departure.scheduled).toLocaleTimeString()}
+                    {t('flight.departure')}: {new Date(flight.departure.scheduled).toLocaleTimeString()}
                 </div>
 
                 <div style={{ fontSize: 13 }}>Arrival: {new Date(flight.arrival.scheduled).toLocaleTimeString()}</div>
 
                 {flight.departure.delay && (
-                    <div style={{ color: 'orange', fontSize: 12 }}>Delay: {flight.departure.delay} mins</div>
+                    <div style={{ color: 'orange', fontSize: 12 }}>
+                        {t('flight.delay')}: {flight.departure.delay} mins
+                    </div>
                 )}
 
                 <Link
@@ -81,7 +84,7 @@ const FlightCard = ({ flight }: FlightCardProps) => {
                     to={`/flight/${flight.flight.iata}/${flight.flight_date}`}
                     state={{ flight }}
                 >
-                    View Details
+                    {t('flight.view_details')}
                 </Link>
             </div>
 

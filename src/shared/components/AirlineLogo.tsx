@@ -1,16 +1,23 @@
 import type { AirlineLogoProp } from '@/types';
+import { getAirlineLogoUrl } from '@/shared/utils/getAirlineLogoUrl';
+import { AIRLINE_FALLBACK_IMAGES } from '@/constants';
+import { useTheme } from '../context';
 
-export function AirlineLogo({ iata, name }: AirlineLogoProp) {
-    const logoUrl = `https://content.airhex.com/content/logos/airlines_${iata}_100_100_s.png`;
+export function AirlineLogo({ iata = '', name }: Readonly<AirlineLogoProp>) {
+    const { dark } = useTheme();
+
+    const logoUrl = getAirlineLogoUrl(iata);
+
+    const fallbackImage = dark ? AIRLINE_FALLBACK_IMAGES.dark : AIRLINE_FALLBACK_IMAGES.light;
 
     return (
         <img
             className="airline-logo"
-            src={logoUrl}
-            alt={name}
+            src={logoUrl ?? fallbackImage}
+            alt={name || 'Airline logo'}
             loading="lazy"
             onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = 'https://via.placeholder.com/80?text=Airline';
+                e.currentTarget.src = fallbackImage;
             }}
         />
     );

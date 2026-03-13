@@ -1,6 +1,7 @@
 import type { FlightFilters, AviationStackFlight, AviationStackResponse } from '@/types';
 import { getAviationApiKey } from '@/shared/utils/env';
 import { apiClient } from '@/shared';
+import i18n from '@/i18n';
 
 const API_KEY = getAviationApiKey();
 
@@ -16,8 +17,8 @@ export async function fetchFlightsService(filters: FlightFilters): Promise<Aviat
         return response.data;
     } catch (error) {
         if (error instanceof Error) {
-            throw new Error('Failed to fetch flights');
+            throw new Error(i18n.t('flight.failed_fetch'));
         }
-        throw new Error('Unknown error occurred');
+        throw new Error(i18n.t('unknown_error'));
     }
 }

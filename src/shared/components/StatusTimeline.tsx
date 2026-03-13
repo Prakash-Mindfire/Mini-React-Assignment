@@ -1,7 +1,7 @@
 import { STEPS } from '@/constants';
 import type { StatusTimelineProps } from '@/types';
 
-export default function StatusTimeline({ status }: StatusTimelineProps) {
+export default function StatusTimeline({ status }: Readonly<StatusTimelineProps>) {
     const currentIndex = STEPS.includes(status) ? STEPS.indexOf(status) : 0;
 
     return (

@@ -1,29 +1,20 @@
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import type { PaginationProps } from '@/types';
+import { FiArrowLeft, FiArrowRight, useTranslation } from '@/deps';
 
-type Props = {
-    page: number;
-    totalPages: number;
-    onChange: (page: number) => void;
-};
-
-const Pagination = ({ page, totalPages, onChange }: Props) => {
+const Pagination = ({ page, totalPages, onChange }: PaginationProps) => {
+    const { t } = useTranslation();
     if (totalPages <= 1) return null;
 
     return (
-        <div className="pagination" style={{ display: "flex", gap: 8, marginTop: 16 }}>
+        <div className="pagination">
             <button disabled={page === 1} onClick={() => onChange(page - 1)}>
-                <FiArrowLeft style={{verticalAlign:"middle"}}/> Prev
+                <FiArrowLeft style={{ verticalAlign: 'middle' }} /> {t('pagination.prev')}
             </button>
 
-            <span>
-                Page {page} of {totalPages}
-            </span>
+            <span className="paginate-count">{t('pagination.page_of', { page, totalPages })}</span>
 
-            <button
-                disabled={page === totalPages}
-                onClick={() => onChange(page + 1)}
-            >
-                Next <FiArrowRight style={{verticalAlign:"middle"}}/>
+            <button disabled={page === totalPages} onClick={() => onChange(page + 1)}>
+                {t('pagination.next')} <FiArrowRight style={{ verticalAlign: 'middle' }} />
             </button>
         </div>
     );

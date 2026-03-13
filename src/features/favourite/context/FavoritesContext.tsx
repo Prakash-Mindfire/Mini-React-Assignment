@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from '@/deps';
+import { createContext, useContext, useEffect, useTranslation } from '@/deps';
 import type { FavoritesContextType, AviationStackFlight } from '@/types';
 import { useToast } from '@/shared';
 import { useState } from 'react';
@@ -6,6 +6,7 @@ import { useState } from 'react';
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined);
 
 export const FavoritesProvider = ({ children }: { children: React.ReactNode }) => {
+    const { t } = useTranslation();
     const [favorites, setFavorites] = useState<AviationStackFlight[]>([]);
     const { showToast } = useToast();
 
@@ -32,7 +33,7 @@ export const FavoritesProvider = ({ children }: { children: React.ReactNode }) =
 
         setFavorites((prev) => (exists ? prev.filter((f) => f.flight.iata !== flightId) : [...prev, flight]));
 
-        showToast(exists ? 'Removed from favorites' : 'Added to favorites', exists ? 'error' : 'success');
+        showToast(exists ? t('favorite.favorite_removed') : t('Favorite.favorite_added'), exists ? 'error' : 'success');
     };
 
     const isFavorite = (flightIata: string) => favorites.some((f) => f.flight.iata === flightIata);

@@ -5,6 +5,12 @@ jest.mock('react-icons/fa', () => ({
     FaArrowsAltH: () => <span data-testid="arrows-icon" />,
 }));
 
+jest.mock('react-i18next', () => ({
+    useTranslation: () => ({
+        t: (key: string) => key,
+    }),
+}));
+
 const defaultProps = {
     onSearchChange: jest.fn(),
     onStatusChange: jest.fn(),

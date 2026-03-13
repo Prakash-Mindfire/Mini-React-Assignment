@@ -1,5 +1,6 @@
 import type { FlightSearchFilterProps } from '@/types';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FaArrowsAltH } from 'react-icons/fa';
 
 const FlightSearchFilter = ({
@@ -11,6 +12,7 @@ const FlightSearchFilter = ({
     departureAirports,
     arrivalAirports,
 }: FlightSearchFilterProps) => {
+    const { t } = useTranslation();
     const [search, setSearch] = useState('');
     const [status, setStatus] = useState('');
     const [dep, setDep] = useState('');
@@ -19,14 +21,14 @@ const FlightSearchFilter = ({
     return (
         <div className="search-wrapper">
             <label htmlFor="flightSearch" className="sr-only">
-                Search flights
+                {t('flight.search_flights')}
             </label>
             <input
                 id="flightSearch"
                 name="flightSearch"
                 className="search-from-input"
                 type="text"
-                placeholder="Search flight / airline / airport"
+                placeholder={t('flight.search_placeholder')}
                 value={search}
                 onChange={(e) => {
                     setSearch(e.target.value);
@@ -44,7 +46,7 @@ const FlightSearchFilter = ({
                     onDepAirportChange(e.target.value);
                 }}
             >
-                <option value="">From (All)</option>
+                <option value="">{t('flight.destination.from_all')}</option>
                 {departureAirports.map((a) => (
                     <option key={a} value={a}>
                         {a}
@@ -65,7 +67,7 @@ const FlightSearchFilter = ({
                     onArrAirportChange(e.target.value);
                 }}
             >
-                <option value="">To (All)</option>
+                <option value="">{t('flight.destination.to_all')}</option>
                 {arrivalAirports.map((a) => (
                     <option key={a} value={a}>
                         {a}
@@ -75,7 +77,7 @@ const FlightSearchFilter = ({
             <input
                 className="flight-date"
                 type="date"
-                title="Filter by flight date"
+                title={t('flight.filter_date')}
                 onChange={(e) => {
                     onDateChange(e.target.value);
                 }}
@@ -88,12 +90,12 @@ const FlightSearchFilter = ({
                     onStatusChange(e.target.value);
                 }}
             >
-                <option value="">All Status</option>
-                <option value="scheduled">Scheduled</option>
-                <option value="active">Active</option>
-                <option value="landed">Landed</option>
-                <option value="cancelled">Cancelled</option>
-                <option value="delayed">Delayed</option>
+                <option value="">{t('status.all_status')}</option>
+                <option value="scheduled">{t('status.scheduled')}</option>
+                <option value="active">{t('status.active')}</option>
+                <option value="landed">{t('status.landed')}</option>
+                <option value="cancelled">{t('status.cancelled')}</option>
+                <option value="delayed">{t('status.delayed')}</option>
             </select>
         </div>
     );

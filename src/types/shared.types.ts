@@ -48,3 +48,14 @@ export type Toast = {
 export type ToastContextType = {
     showToast: (message: React.ReactNode, type?: ToastType, options?: ToastOptions) => void;
 };
+
+export type ThemeContextType = {
+    dark: boolean;
+    toggle: () => void;
+};
+
+export type PaginationProps = {
+    page: number;
+    totalPages: number;
+    onChange: (page: number) => void;
+};

@@ -1,7 +1,9 @@
 import type { CommentItemProp } from '@/types';
 import { useCommentItem } from '../hooks';
+import { useTranslation } from 'react-i18next';
 
 export const CommentItem = (props: CommentItemProp) => {
+    const { t } = useTranslation();
     const { comment } = props;
 
     const { editing, setEditing, text, setText, handleSave, handleDelete, handleKeyDown } = useCommentItem(props);
@@ -14,7 +16,9 @@ export const CommentItem = (props: CommentItemProp) => {
                     {comment.updatedAt && (
                         <>
                             {' • '}
-                            Edited: {new Date(comment.updatedAt).toLocaleString()}
+                            {t('comments.edited', {
+                                date: new Date(comment.updatedAt).toLocaleString(),
+                            })}
                         </>
                     )}
                 </small>
@@ -34,7 +38,7 @@ export const CommentItem = (props: CommentItemProp) => {
 
                         <div className="edit-actions">
                             <button className="btn-primary" onClick={handleSave} disabled={!text.trim()}>
-                                Save
+                                {t('comments.save')}
                             </button>
 
                             <button
@@ -44,7 +48,7 @@ export const CommentItem = (props: CommentItemProp) => {
                                     setText(comment.text);
                                 }}
                             >
-                                Cancel
+                                {t('comments.cancel')}
                             </button>
                         </div>
                     </div>
@@ -56,18 +60,18 @@ export const CommentItem = (props: CommentItemProp) => {
             {!editing && (
                 <div className="comment-actions">
                     <button className="btn-info" onClick={() => setEditing(true)} aria-label="Edit comment">
-                        Edit
+                        {t('comments.edit')}
                     </button>
 
                     <button className="btn-danger" onClick={handleDelete} aria-label="Delete comment">
-                        Delete
+                        {t('comments.delete')}
                     </button>
                 </div>
             )}
 
             {comment.history.length > 0 && (
                 <details className="comment-history">
-                    <summary>Edit History</summary>
+                    <summary>{t('comments.edit_history')}</summary>
 
                     {comment.history.map((h, i) => (
                         <div key={i} className="history-item">

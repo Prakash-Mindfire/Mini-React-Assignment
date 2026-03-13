@@ -1,9 +1,11 @@
 import type { FlightListProps } from '@/types';
 import FlightCard from './FlightCard';
+import { useTranslation } from '@/deps';
 
 const FlightList = ({ flights }: FlightListProps) => {
+    const { t } = useTranslation();
     if (!flights.length) {
-        return <p>No flights available</p>;
+        return <p>{t('flight.no_flights_available')}</p>;
     }
 
     return (

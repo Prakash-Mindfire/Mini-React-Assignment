@@ -12,7 +12,7 @@
         "baseUrl": "src",
         "paths": {
             "@/*": ["*"],
-            "@tests/*": ["tests/*"]
+            "@test/*": ["tests/*"]
         }
     }
 }

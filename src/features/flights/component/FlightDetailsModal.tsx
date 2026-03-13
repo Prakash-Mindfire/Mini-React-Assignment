@@ -3,8 +3,11 @@ import { formatFlightDate, AirlineLogo } from '@/shared';
 import { FaRegCalendarAlt } from 'react-icons/fa';
 import { CommentBox, CommentsList } from '@/features';
 import '@/assets/css/modal.css';
+import { useTranslation } from 'react-i18next';
 
 export default function FlightDetailsModal({ flight, isOpen, onClose }: FlightDetailsModalProps) {
+    const { t } = useTranslation();
+
     if (!isOpen) return null;
 
     return (
@@ -12,7 +15,7 @@ export default function FlightDetailsModal({ flight, isOpen, onClose }: FlightDe
             <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                 <div>
                     <button className="close-btn" onClick={onClose}>
-                        ✕
+                        {t('x')}
                     </button>
 
                     <h2>
@@ -29,7 +32,7 @@ export default function FlightDetailsModal({ flight, isOpen, onClose }: FlightDe
                     </h4>
 
                     <p>
-                        <strong>Status:</strong> {flight.flight_status}
+                        <strong>{t('flight.status')}:</strong> {flight.flight_status}
                     </p>
 
                     <div
@@ -42,17 +45,17 @@ export default function FlightDetailsModal({ flight, isOpen, onClose }: FlightDe
                         }}
                     >
                         <div>
-                            <h3>Departure</h3>
+                            <h3>{t('flight.departure')}</h3>
                             <p>
                                 {flight.departure.airport} ({flight.departure.iata})<br />
-                                Scheduled: {flight.departure.scheduled}
+                                {t('flight.scheduled')}: {flight.departure.scheduled}
                             </p>
                         </div>
                         <div>
-                            <h3>Arrival</h3>
+                            <h3>{t('arrival')}</h3>
                             <p>
                                 {flight.arrival.airport} ({flight.arrival.iata})<br />
-                                Scheduled: {flight.arrival.scheduled}
+                                {t('flight.scheduled')}: {flight.arrival.scheduled}
                             </p>
                         </div>
                     </div>

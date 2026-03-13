@@ -1,8 +1,10 @@
 import type { CommentsListProps } from '@/types';
 import { useComments } from '../context/CommentsContext';
 import { CommentItem } from './CommentItem';
+import { useTranslation } from 'react-i18next';
 
 export const CommentsList = ({ flightIata, flightDate }: CommentsListProps) => {
+    const { t } = useTranslation();
     const { getComments } = useComments();
 
     let comments;
@@ -15,8 +17,8 @@ export const CommentsList = ({ flightIata, flightDate }: CommentsListProps) => {
         hasError = true;
     }
 
-    if (hasError) return <p>Error loading comments. Please try again.</p>;
-    if (!comments || comments.length === 0) return <p>No comments yet.</p>;
+    if (hasError) return <p>{t('comment.error_loading')}</p>;
+    if (!comments || comments.length === 0) return <p>{t('comment.no_comments')}</p>;
 
     return (
         <div style={{ marginTop: 16 }}>

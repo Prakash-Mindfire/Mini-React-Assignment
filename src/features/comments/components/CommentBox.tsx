@@ -31,7 +31,7 @@ export function CommentBox({ flightIata, flightDate }: CommentBoxProps) {
                 }}
             />
 
-            <small style={{ color: '#888' }}>{t('comments.textbox_info')}</small>
+            <small className="textbox_info">{t('comments.textbox_info')}</small>
 
             <button className="add-comment-button" onClick={handleAdd}>
                 {t('comments.add_comment')}

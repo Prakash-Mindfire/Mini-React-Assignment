@@ -1,14 +1,20 @@
 import { useToast } from '@/shared';
 import type { CommentsContextType, CommentsStore, FlightComment } from '@/types';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { FaRegCommentDots, FiEdit, FiTrash2 } from '@/deps';
+import { FaRegCommentDots, FiEdit, FiTrash2, useTranslation } from '@/deps';
 
 const CommentsContext = createContext<CommentsContextType | undefined>(undefined);
 
 export const CommentsProvider = ({ children }: { children: React.ReactNode }) => {
+    const { t } = useTranslation();
+
     const [store, setStore] = useState(() => {
         const saved = localStorage.getItem('comments_v2');
-        return saved ? JSON.parse(saved) : {};
+        try {
+            return saved ? JSON.parse(saved) : {};
+        } catch {
+            return {};
+        }
     });
     const { showToast } = useToast();
 
@@ -26,7 +32,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
     const addComment = (iata: string, date: string, text: string, createdAt?: string, id?: string) => {
         const trimmedText = text.trim();
         if (!trimmedText) {
-            showToast('Comment cannot be empty', 'error');
+            showToast(t('comment.comment_cannot_empty'), 'error');
             return;
         }
         const key = keyOf(iata, date);
@@ -47,7 +53,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
 
         showToast(
             <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FaRegCommentDots /> Comment added
+                <FaRegCommentDots /> {t('comment.comment_added')}
             </span>,
         );
     };
@@ -72,7 +78,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
         showToast(
             <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <FiEdit />
-                Comment updated
+                {t('comment.comment_updated')}
             </span>,
         );
     };
@@ -87,7 +93,7 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
 
         showToast(
             <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiTrash2 /> Comment deleted
+                <FiTrash2 /> {t('comment.comment_deleted')}
             </span>,
             'error',
         );
@@ -102,7 +108,8 @@ export const CommentsProvider = ({ children }: { children: React.ReactNode }) =>
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const useComments = () => {
+    const { t } = useTranslation();
     const ctx = useContext(CommentsContext);
-    if (!ctx) throw new Error('useComments must be used inside provider');
+    if (!ctx) throw new Error(t('comment.comment_provider_error'));
     return ctx;
 };

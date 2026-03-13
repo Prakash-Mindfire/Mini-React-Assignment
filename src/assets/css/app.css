@@ -1,0 +1,485 @@
+/* ─────────────────────────────────────────────
+   app.css
+   Main stylesheet — uses tokens from globals.css and colors.css
+
+   How to import CSS within CSS:
+     @import must be at the very top of the file, before any rules.
+     Paths are relative to this file's location.
+───────────────────────────────────────────── */
+
+@import './globals.css';
+@import './colors.css';
+
+/* ── Base ──────────────────────────────────── */
+
+body {
+    background: var(--color-bg-page);
+    color: var(--color-text-primary);
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Layout ────────────────────────────────── */
+
+.main-content {
+    flex: 1;
+    width: var(--main-width);
+    margin: 0 auto;
+    padding: var(--main-padding);
+}
+
+/* ── Logo ──────────────────────────────────── */
+
+.logo {
+    height: 3em;
+    padding: 1.5em;
+    will-change: filter;
+    transition: filter var(--transition-slow);
+}
+
+.logo:hover {
+    filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+    filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a:nth-of-type(2) .logo {
+        animation: logo-spin infinite 20s linear;
+    }
+}
+
+/* ── Utility ───────────────────────────────── */
+
+.error-message {
+    color: var(--color-error);
+}
+
+.broad-divider {
+    margin: 25px;
+    border-width: 10px;
+    border-style: solid;
+    border-color: var(--color-divider);
+    border-radius: var(--radius-xl);
+}
+
+.sr-only {
+    display: none;
+}
+
+.card {
+    padding: 2em;
+}
+
+.read-the-docs {
+    color: var(--color-text-placeholder);
+}
+
+/* ── Header ────────────────────────────────── */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: var(--header-height);
+    padding: 15px 25px;
+    background: var(--color-bg-header);
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: nowrap;
+    flex-direction: row;
+}
+
+.nav-left {
+    display: flex;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-md);
+}
+
+.nav-link {
+    font-size: var(--font-size-lg);
+    text-decoration: none;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-link-header);
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+}
+
+.nav-link:hover {
+    background: var(--color-nav-hover-bg);
+    text-decoration: underline;
+}
+
+.nav-link.active {
+    background: var(--color-nav-active-bg);
+    color: var(--color-nav-active-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+.nav-right {
+    display: flex;
+    align-items: stretch;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.toggle-theme button svg {
+    vertical-align: middle;
+}
+
+select.translation {
+    margin: 0 var(--spacing-sm);
+    background: #1a1a1a;
+    color: var(--color-text-light);
+}
+
+/* ── Footer ────────────────────────────────── */
+
+.app-footer {
+    height: var(--footer-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-header);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-light);
+    font-size: var(--font-size-base);
+}
+
+/* ── Page containers ───────────────────────── */
+
+.flight-details-container,
+.favorite-container {
+    padding: var(--main-padding);
+}
+
+/* ── Inputs & selects ──────────────────────── */
+
+input,
+select {
+    padding: 10px;
+    border-radius: var(--radius-sm);
+}
+
+/* ── Flight list ───────────────────────────── */
+
+.flight-list {
+    min-height: 700px;
+    max-height: 1000px;
+    overflow-y: scroll;
+}
+
+/* ── Flight card ───────────────────────────── */
+
+.flight-card {
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: 10px;
+}
+
+.flight-card-header {
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.flight-date {
+    min-width: 100px;
+    font-size: var(--font-size-md);
+    color: var(--color-text-muted);
+    width: 13%;
+    padding: 10px;
+}
+
+.airline-logo {
+    height: 30px;
+    object-fit: contain;
+    background: var(--color-airline-logo-bg);
+    padding: 5px;
+    border-radius: var(--radius-sm);
+}
+
+.flight-link {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+    border: 1px solid var(--color-border-flight-link);
+    border-radius: var(--radius-sm);
+}
+
+a.flight-link:hover {
+    color: var(--color-brand-hover);
+    font-size: var(--font-size-base);
+    padding: 10px;
+    border: 1px solid var(--color-brand-light);
+    border-radius: var(--radius-xl);
+    margin: 10px;
+    margin-top: 10px;
+}
+
+/* ── Search & filter ───────────────────────── */
+
+.search-wrapper {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--main-padding);
+    flex-wrap: wrap;
+}
+
+.search-wrapper input,
+.search-wrapper select {
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-input);
+    font-size: var(--font-size-base);
+}
+
+input.search-from-input,
+input.search-to-input {
+    width: 33%;
+    font-size: var(--font-size-2xl);
+    margin: 5px 10px;
+}
+
+select.search-from-input,
+select.search-to-input {
+    width: 15%;
+    font-size: var(--font-size-2xl);
+    margin: 5px 10px;
+}
+
+.dateflight-date,
+.select-flight-status {
+    margin: 5px 10px;
+}
+
+.select-flight-status {
+    margin: 0 var(--spacing-xl);
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    width: max-content;
+    font-size: large;
+}
+
+.From-To {
+    display: inline-flex;
+    vertical-align: middle;
+    align-items: center;
+    font-size: var(--font-size-xl);
+    margin: 2px 10px;
+    color: var(--color-from-to-arrow);
+}
+
+.filter-bar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--main-padding);
+}
+
+.filter-bar input,
+.filter-bar select {
+    padding: 8px 10px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-card);
+}
+
+/* ── Pagination ────────────────────────────── */
+
+.pagination {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin: 25px;
+    vertical-align: middle;
+    align-items: center;
+}
+
+/* ── Comments ──────────────────────────────── */
+
+.comment-input-wrapper {
+    margin-top: var(--main-padding);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.comment-textarea {
+    padding: var(--spacing-sm);
+    min-width: 75%;
+}
+
+.comment-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: 12px 14px;
+    margin-bottom: var(--spacing-md);
+    box-shadow: var(--shadow-md);
+}
+
+.comment-meta {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    margin-bottom: var(--spacing-sm);
+}
+
+.comment-body {
+    margin: var(--spacing-sm) 0;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+}
+
+.textbox_info {
+    color: var(--color-text-placeholder);
+}
+
+.comment-body textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-input);
+    resize: vertical;
+    font-size: var(--font-size-base);
+}
+
+.comment-body h1,
+.comment-body h2,
+.comment-body h3 {
+    margin-top: var(--spacing-sm);
+}
+
+.comment-body code {
+    background: var(--color-bg-code);
+    padding: 2px var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-family: monospace;
+}
+
+.comment-body pre {
+    background: var(--color-bg-pre);
+    color: var(--color-text-code);
+    padding: 10px;
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: var(--spacing-sm);
+}
+
+.comment-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    color: var(--color-btn-action-text);
+}
+
+.btn-primary {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-xs) 10px;
+    border-radius: var(--radius-md);
+    background: var(--color-btn-primary-bg);
+    color: var(--color-btn-primary-text);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-danger {
+    color: var(--color-btn-danger-text);
+}
+
+.add-comment-button {
+    width: 25%;
+    text-align: center;
+    margin: 25px auto;
+}
+
+.comment-history {
+    margin-top: var(--spacing-sm);
+}
+
+.comment-history summary {
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.history-item {
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    border-left: 2px solid var(--color-border-history);
+    font-size: var(--font-size-sm);
+}
+
+/* ── Map placeholder ───────────────────────── */
+
+body .map-placeholder {
+    margin: var(--spacing-xl) 0;
+    height: 240px;
+    border-radius: var(--radius-2xl);
+    background: var(--color-bg-map);
+    color: var(--color-text-map);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-base);
+}
+
+body.dark .map-placeholder {
+    background: var(--color-bg-dark-map) !important;
+}
+
+.map-wrapper {
+    margin-right: 10px;
+    font-size: xx-large;
+    vertical-align: middle;
+}
+
+/* ── Charts ────────────────────────────────── */
+
+.status-active {
+    color: var(--color-status-active);
+    font-size: 0.6rem;
+}
+
+.chart-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-md);
+    margin-bottom: var(--main-padding);
+    box-shadow: var(--shadow-md);
+}
+
+/* ── Info card ─────────────────────────────── */
+
+body.dark .info-card {
+    background: var(--color-bg-dark-card);
+}

@@ -1,6 +1,6 @@
-import type { FlightTimelineProp } from '../../types/shared.types';
+import type { FlightTimelineProp } from '@/types';
 
-export default function FlightTimeline({ departure, arrival }: FlightTimelineProp) {
+export default function FlightTimeline({ departure, arrival }: Readonly<FlightTimelineProp>) {
     return (
         <div className="timeline">
             <span>{departure}</span>

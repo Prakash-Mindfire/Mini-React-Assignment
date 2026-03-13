@@ -1,6 +1,7 @@
 import { NavLink, FiMoon, FiSun, useTranslation } from '@/deps';
 import { useTheme } from '@/shared';
 import siteLogo from '@/assets/images/flight.jpg';
+import { LanguageToggle } from '../components/LanguageToggle';
 
 export default function Header() {
     const { dark, toggle } = useTheme();
@@ -10,7 +11,7 @@ export default function Header() {
     return (
         <header className="app-header">
             <span>
-                <a href="https://react.dev" target="_blank">
+                <a href="/">
                     <img src={siteLogo} className="logo" alt="sitelogo" />
                 </a>
             </span>
@@ -22,6 +23,10 @@ export default function Header() {
 
                 <NavLink to="/favorites" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
                     {t('pages.favorites')}
+                </NavLink>
+
+                <NavLink to="/charts" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+                    {t('pages.charts')}
                 </NavLink>
             </nav>
 
@@ -37,6 +42,7 @@ export default function Header() {
                         </>
                     )}
                 </button>
+                <LanguageToggle />
             </div>
         </header>
     );

@@ -27,4 +27,5 @@ module.exports = {
         ],
     },
     transformIgnorePatterns: ['node_modules/(?!(react-markdown)/)'],
+    verbose: false,
 };

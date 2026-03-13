@@ -9,8 +9,11 @@
         "lint": "eslint . --ext .ts,.tsx",
         "preview": "vite preview",
         "test": "jest",
+        "test:silent": "jest --silent --onlyFailures --noStackTrace",
+        "test:debug": "jest --verbose",
         "prepare": "husky",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "format:fix": "prettier --write ."
     },
     "engines": {
         "node": ">=20.19.0"
